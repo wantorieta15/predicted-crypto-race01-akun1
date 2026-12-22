@@ -27,6 +27,8 @@ import json
 import math
 import os
 import sys
+import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
@@ -78,10 +80,22 @@ def http_json(url, headers=None, payload=None, timeout=20):
     if payload is not None:
         data = json.dumps(payload).encode("utf-8")
         hdrs["Content-Type"] = "application/json"
-    req = urllib.request.Request(url, data=data, headers=hdrs)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        body = resp.read().decode("utf-8", "replace")
-    return json.loads(body) if body.strip() else {}
+    # predicted.gg occasionally drops a connection without responding;
+    # retrying is safe because every order carries a unique client_order_id
+    # and the venue answers a repeated id with the first order.
+    last_exc = None
+    for attempt in range(5):
+        req = urllib.request.Request(url, data=data, headers=hdrs)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                body = resp.read().decode("utf-8", "replace")
+            return json.loads(body) if body.strip() else {}
+        except urllib.error.HTTPError:
+            raise
+        except Exception as exc:  # RemoteDisconnected, URLError, timeout
+            last_exc = exc
+            time.sleep(1.5 * (attempt + 1))
+    raise RuntimeError(f"http_json failed after retries: {last_exc}")
 
 
 def api_get(path, api_key):
