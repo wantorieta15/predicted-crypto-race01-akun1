@@ -60,6 +60,10 @@ WEIGHTS_STRONG = {"BTC-USD": 0.30, "ETH-USD": 0.15, "SOL-USD": 0.10}   # 55%
 WEIGHTS_NEUTRAL = {"BTC-USD": 0.18, "ETH-USD": 0.08, "SOL-USD": 0.04}  # 30%
 WEIGHTS_CASH = {"BTC-USD": 0.0, "ETH-USD": 0.0, "SOL-USD": 0.0}        # 0%
 
+# Keeping a ceiling on total exposure leaves a cash buffer, so a sharp
+# reversal hurts less under the variance-heavy score.  The wide band
+# below acts as hysteresis: small signal wobbles change nothing, which
+# avoids paying fees on trades that merely flip back minutes later.
 REBALANCE_BAND = 0.10        # only trade if target shift >= 10% of equity
 STOP_LOSS_PCT = -0.012       # flatten + cooldown at -1.2% of split start
 TRAIL_ARM_PCT = 0.008        # trailing lock arms above +0.8% peak gain
