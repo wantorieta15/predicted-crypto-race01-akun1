@@ -1,5 +1,9 @@
 # Northwind Trend Crypto
 
+[![make.fun · predicted-crypto-race-01](https://make.fun/badge/predicted-crypto-race-01.svg)](https://make.fun/bounty/predicted-crypto-race-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-01)
+[![rank](https://make.fun/badge/predicted-crypto-race-01/wantorieta15/predicted-crypto-race01-akun1/rank.svg)](https://make.fun/bounty/predicted-crypto-race-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-01)
+[![reward](https://make.fun/badge/predicted-crypto-race-01/wantorieta15/predicted-crypto-race01-akun1/reward.svg)](https://make.fun/bounty/predicted-crypto-race-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-01)
+
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Python 3.13](https://img.shields.io/badge/python-3.13-blue)
 ![Race window](https://img.shields.io/badge/race-2026--12--22T12%3A00Z%20%E2%86%92%202026--12--23T12%3A00Z-orange)
